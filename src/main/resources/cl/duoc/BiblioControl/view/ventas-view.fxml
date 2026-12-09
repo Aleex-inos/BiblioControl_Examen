@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.text.Font?>
+
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="640.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <left>
+      <AnchorPane prefHeight="520.0" prefWidth="525.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label layoutX="14.0" layoutY="14.0" text="Libros disponibles">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Label>
+            <TextField fx:id="txtBuscarLibro" layoutX="14.0" layoutY="66.0" prefHeight="25.0" prefWidth="490.0" promptText="Buscar por ID, Titulo o Autor" />
+            <TableView fx:id="tablaLibrosDisponibles" layoutX="15.0" layoutY="109.0" prefHeight="354.0" prefWidth="490.0">
+              <columns>
+                <TableColumn fx:id="colTituloDisponible" prefWidth="255.0" text="Titulo" />
+                <TableColumn fx:id="colStockDisponible" prefWidth="88.0" text="Stock" />
+                  <TableColumn fx:id="colPrecioUnitario" prefWidth="146.0" text="Precio Unitario" />
+              </columns>
+            </TableView>
+            <Button fx:id="btnAgregarCarrito" layoutX="395.0" layoutY="475.0" mnemonicParsing="false" text="Agregar al carrito" />
+         </children>
+      </AnchorPane>
+   </left>
+   <right>
+      <AnchorPane prefHeight="520.0" prefWidth="525.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label layoutX="14.0" layoutY="14.0" text="Carrito">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Label>
+            <TableView fx:id="tablaCarrito" layoutX="15.0" layoutY="67.0" prefHeight="396.0" prefWidth="490.0">
+              <columns>
+                <TableColumn fx:id="colTituloCarrito" prefWidth="252.0" text="Titulo" />
+                <TableColumn fx:id="colCantidadCarrito" prefWidth="116.0" text="Cantidad" />
+                  <TableColumn fx:id="colSubtotalCarrito" prefWidth="121.0" text="Subtotal" />
+              </columns>
+            </TableView>
+            <Button fx:id="btnAumentarCantidad" layoutX="16.0" layoutY="475.0" mnemonicParsing="false" text="Aumentar" />
+            <Button fx:id="btnDisminuirCantidad" layoutX="104.0" layoutY="475.0" mnemonicParsing="false" text="Disminuir" />
+         </children>
+      </AnchorPane>
+   </right>
+   <bottom>
+      <AnchorPane prefHeight="120.0" prefWidth="1050.0" BorderPane.alignment="CENTER">
+         <children>
+            <Button fx:id="btnConfirmarVenta" layoutX="929.0" layoutY="67.0" mnemonicParsing="false" prefHeight="30.0" text="Confirmar venta" />
+            <Button fx:id="btnCancelarVenta" layoutX="820.0" layoutY="67.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="90.0" text="Cancelar" />
+            <Label layoutX="13.0" layoutY="47.0" prefHeight="27.0" prefWidth="73.0" text="Total:">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label fx:id="lblTotalVenta" layoutX="14.0" layoutY="74.0" prefHeight="27.0" prefWidth="205.0">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Label>
+            <CheckBox fx:id="chkCredencialEstudiante" layoutX="14.0" layoutY="14.0" mnemonicParsing="false" text="Cuenta con credencial de estudiante" />
+         </children>
+      </AnchorPane>
+   </bottom>
+</BorderPane>
