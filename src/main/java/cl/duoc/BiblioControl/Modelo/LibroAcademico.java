@@ -2,7 +2,7 @@ package cl.duoc.BiblioControl.Modelo;
 
 public class LibroAcademico extends Libro{
 
-    public static final String TIPO = "Academico";
+    public static final String TIPO = "Libro Academico";
     public static final double COSTO_BASE = 20000;
 
     private String areaConocimiento;
@@ -26,6 +26,16 @@ public class LibroAcademico extends Libro{
     @Override
     public String getTipo() {
         return TIPO;
+    }
+
+    @Override
+    public String getDetalle() {
+        return getAreaConocimiento();
+    }
+
+    @Override
+    public Double getPrecio() {
+        return COSTO_BASE;
     }
 
 }

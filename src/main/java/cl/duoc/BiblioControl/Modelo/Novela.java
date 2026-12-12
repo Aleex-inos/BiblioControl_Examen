@@ -55,12 +55,39 @@ public class Novela extends Libro implements Calculable{
     }
 
     @Override
+    public String getDetalle() {
+        String bolsillo;
+        String ilustraciones;
+
+        if (isEdicionBolsillo()){
+            bolsillo = "Edicion de bolsillo : Si";
+        }else{
+            bolsillo = "Edicion de bolsillo : No";
+        }
+
+        if (isTieneIlustraciones()){
+            ilustraciones = "Tiene Ilustraciones : Si";
+        }else{
+            ilustraciones = "Tiene Ilustraciones : No";
+        }
+
+        return getGenero() + "|" + bolsillo + "|" + ilustraciones;
+    }
+
+    @Override
+    public Double getPrecio() {
+        return calculoFinalPrecio();
+    }
+
+    @Override
     public double calculoFinalPrecio() {
         double precioFinal = COSTO_BASE;
-        if(edicionBolsillo) {
-            precioFinal = COSTO_BASE * 0.90;
+        if(edicionBolsillo && tieneIlustraciones) {
+            precioFinal = COSTO_BASE * 0.90 * 1.20;
         }else if(tieneIlustraciones) {
             precioFinal = COSTO_BASE * 1.20;
+        }else if (edicionBolsillo) {
+            precioFinal = COSTO_BASE * 0.90;
         }
         return precioFinal;
     }

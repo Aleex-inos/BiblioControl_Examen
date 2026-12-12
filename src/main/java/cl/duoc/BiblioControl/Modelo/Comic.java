@@ -36,6 +36,31 @@ public class Comic extends Libro implements Calculable{
     }
 
     @Override
+    public String getDetalle() {
+        String coleccionable;
+        String descatalogado;
+
+        if (isEsColeccionable()){
+            coleccionable = "Es coleccionable : Si";
+        }else{
+            coleccionable = "Es coleccionable : No";
+        }
+
+        if (isEstaDescatalogado()){
+            descatalogado = "Esta descatalogado : Si";
+        }else{
+            descatalogado = "Esta descatalogado : No";
+        }
+
+        return coleccionable + "|" + descatalogado;
+    }
+
+    @Override
+    public Double getPrecio() {
+        return calculoFinalPrecio();
+    }
+
+    @Override
     public double calculoFinalPrecio() {
         double precioFinal = COSTO_BASE;
         if(esColeccionable){

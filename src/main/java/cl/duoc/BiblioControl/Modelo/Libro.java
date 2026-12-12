@@ -59,5 +59,9 @@ public abstract class Libro  {
 
     public abstract String getTipo();
 
+    public abstract String getDetalle();
+
+    public abstract Double getPrecio();
+
 }
 
