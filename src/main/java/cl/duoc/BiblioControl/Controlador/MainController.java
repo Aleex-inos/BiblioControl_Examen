@@ -194,6 +194,7 @@ public class MainController {
         try{
             listaLibros = FXCollections.observableArrayList(repository.obtenerTodos());
             tablaLibros.setItems(listaLibros);
+            filtrarLibros();
             return true;
         }catch (PersistenciaException e) {
             if (listaLibros != null){
