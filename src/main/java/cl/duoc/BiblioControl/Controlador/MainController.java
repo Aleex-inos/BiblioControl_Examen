@@ -10,13 +10,19 @@ import cl.duoc.BiblioControl.Repository.LibroRepository;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import cl.duoc.BiblioControl.App;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
+
+
 import java.io.IOException;
+import javafx.stage.Stage;
+
+
 
 public class MainController {
     private final LibroRepository repository = new LibroRepository();
@@ -41,6 +47,8 @@ public class MainController {
     @FXML private TableColumn<Libro, Double> colPrecio;
     @FXML private TableColumn<Libro, Integer> colStock;
 
+    private ObservableList<Libro> listaLibros;
+
     @FXML
     public void initialize(){
         cmbFiltroTipo.setItems(FXCollections.observableArrayList(
@@ -61,19 +69,148 @@ public class MainController {
         colStock.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCantidad()));
         tablaLibros.setPlaceholder(new Label("Aun no hay ningun Libro que mostrar."));
 
+        txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> filtrarLibros());
+        cmbFiltroTipo.valueProperty().addListener((obs, anterior, nuevo) -> filtrarLibros());
+
         cargarTabla();
     }
 
-    private void filtrarTabla() {
+    @FXML
+    private void onEliminar(){
+        Libro seleccionado = tablaLibros.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            mostrarError("Seleccione un libro para eliminar.");
+            return;
+        }
+
+        try {
+            repository.eliminar(seleccionado.getId());
+            if (cargarTabla()) {
+                mostrarMensaje("Libro eliminado correctamente.");
+            }
+        } catch (PersistenciaException e) {
+            mostrarError(e.getMessage());
+        }
     }
 
-    private void cargarTabla(){
+    @FXML
+    private void onRegistrar(){
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("view/registrar-view.fxml"));
+            Scene scene = new Scene(loader.load());
+            Stage stage= new Stage();
+            stage.setTitle("Registrar Libro");
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            mostrarError("No fue posible abrir la ventana de registro " + e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onEditar() {
+        Libro seleccionado = tablaLibros.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            mostrarError("Seleccione un libro para editar.");
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("view/registrar-view.fxml"));
+
+            Parent root = loader.load();
+
+            Stage escenario = new Stage();
+            escenario.setTitle("Editar libro");
+            escenario.setScene(new Scene(root));
+            escenario.show();
+        } catch (IOException e) {
+            mostrarError("No se logro abrir la ventana. " + e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onVentas() {
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("view/ventas-view.fxml"));
+
+            Parent root = loader.load();
+
+            Stage escenario = new Stage();
+            escenario.setTitle("Ventas");
+            escenario.setScene(new Scene(root));
+            escenario.show();
+        } catch (IOException e) {
+            mostrarError("No se logro abrir la ventana." + e.getMessage());
+        }
+
+    }
+
+    @FXML
+    private void onReponer() {
+        Libro seleccionado = tablaLibros.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            mostrarError("Seleccione un libro para reponer.");
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("view/reponer-view.fxml"));
+
+            Parent root = loader.load();
+
+            Stage escenario = new Stage();
+            escenario.setTitle("Reposicion");
+            escenario.setScene(new Scene(root));
+            escenario.show();
+        } catch (IOException e) {
+            mostrarError("No se logro abrir la ventana " + e.getMessage());
+        }
+    }
+
+    private void filtrarLibros() {
+        if (listaLibros == null) {
+            return;
+        }
+
+        String texto = txtBuscar.getText().toLowerCase();
+        String tipo = cmbFiltroTipo.getValue();
+
+        ObservableList<Libro> resultados = FXCollections.observableArrayList();
+
+        for (Libro libro : listaLibros) {
+            boolean coincideTexto =
+                    libro.getTitulo().toLowerCase().contains(texto) ||
+                            libro.getAutor().toLowerCase().contains(texto) ||
+                            String.valueOf(libro.getId()).contains(texto);
+
+
+            boolean coincideTipo =
+                    tipo.equals("Todos") || tipo.equals(libro.getTipo());
+
+            if (coincideTexto && coincideTipo) {
+                resultados.add(libro);
+            }
+        }
+        tablaLibros.setItems(resultados);
+    }
+
+    private boolean cargarTabla(){
         try{
-            tablaLibros.setItems(FXCollections.observableArrayList(repository.obtenerTodos()));
-            mostrarMensaje("CONECXIÓN EXITOSA A LA BASE DE DATOS");
+            listaLibros = FXCollections.observableArrayList(repository.obtenerTodos());
+            tablaLibros.setItems(listaLibros);
+            mostrarMensaje("CONEXIÓN EXITOSA A LA BASE DE DATOS");
+            return true;
         }catch (PersistenciaException e) {
+            if (listaLibros != null){
+                listaLibros.clear();
+            }
+
             tablaLibros.getItems().clear();
-            mostrarError("Problemas al leer la información: " + e.getMessage());
+            mostrarError("Problemas al leer la informacion " + e.getMessage());
+            return false;
         }
     }
 
@@ -85,23 +222,4 @@ public class MainController {
         mostrarMensaje("Error : " + mensaje);
     }
 
-    @FXML
-    private void abrirRegistro(){
-        try{
-            FXMLLoader loader = new FXMLLoader(App.class.getResource("view/registrar-view.fxml"));
-            Scene scene = new Scene(loader.load());
-            Stage stage= new Stage();
-            stage.setTitle("Registrar Libro");
-            stage.setScene(scene);
-            stage.show();
-        }catch (IOException e){
-            mostrarError("Mo fue posible abrir la venta de registro:" + e.getMessage());
-
-        }
-
-    }
-
 }
-//stage.setTitle("Registrar libro");
-//            stage.setScene(scene);
-//            stage.show();
