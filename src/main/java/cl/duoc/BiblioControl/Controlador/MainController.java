@@ -6,13 +6,20 @@ import cl.duoc.BiblioControl.Modelo.Libro;
 
 import cl.duoc.BiblioControl.Modelo.LibroAcademico;
 import cl.duoc.BiblioControl.Modelo.Novela;
+import cl.duoc.BiblioControl.Repository.LibroRepository;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import cl.duoc.BiblioControl.App;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import java.io.IOException;
 
 public class MainController {
+    private final LibroRepository repository = new LibroRepository();
 
     @FXML private TextField txtBuscar;
     @FXML private Label lblMensaje;
@@ -63,6 +70,7 @@ public class MainController {
     private void cargarTabla(){
         try{
             tablaLibros.setItems(FXCollections.observableArrayList(repository.obtenerTodos()));
+            mostrarMensaje("CONECXIÓN EXITOSA A LA BASE DE DATOS");
         }catch (PersistenciaException e) {
             tablaLibros.getItems().clear();
             mostrarError("Problemas al leer la información: " + e.getMessage());
@@ -77,4 +85,23 @@ public class MainController {
         mostrarMensaje("Error : " + mensaje);
     }
 
+    @FXML
+    private void abrirRegistro(){
+        try{
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("view/registrar-view.fxml"));
+            Scene scene = new Scene(loader.load());
+            Stage stage= new Stage();
+            stage.setTitle("Registrar Libro");
+            stage.setScene(scene);
+            stage.show();
+        }catch (IOException e){
+            mostrarError("Mo fue posible abrir la venta de registro:" + e.getMessage());
+
+        }
+
+    }
+
 }
+//stage.setTitle("Registrar libro");
+//            stage.setScene(scene);
+//            stage.show();

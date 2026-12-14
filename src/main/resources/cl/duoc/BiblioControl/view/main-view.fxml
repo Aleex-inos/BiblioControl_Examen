@@ -34,12 +34,12 @@ fx:controller="cl.duoc.BiblioControl.Controlador.MainController">
     <bottom>
         <AnchorPane prefHeight="85.0" prefWidth="1050.0" BorderPane.alignment="CENTER">
             <children>
-                <Button fx:id="btnRegistrar" layoutX="25.0" layoutY="-1.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="120.0" text="Registrar libro" />
+                <Button fx:id="btnRegistrar" layoutX="25.0" layoutY="-1.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="120.0" text="Registrar libro" onAction="#abrirRegistro" />
                 <Button fx:id="btnEditar" layoutX="25.0" layoutY="44.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="75.0" text="Editar" />
                 <Button fx:id="btnEliminar" layoutX="113.0" layoutY="44.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="90.0" text="Eliminar" />
                 <Button fx:id="btnVentas" layoutX="859.0" layoutY="44.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="75.0" text="Ventas" />
                 <Button fx:id="btnReponer" layoutX="946.0" layoutY="44.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="90.0" text="Reponer" />
-                <Label fx:id="lblMensaje" layoutX="218.0" layoutY="44.0" prefHeight="30.0" prefWidth="621.0" />
+                <Label fx:id="lblMensaje" layoutX="218.0" layoutY="44.0" prefHeight="30.0" prefWidth="621.0" alignment="CENTER" />
             </children>
         </AnchorPane>
     </bottom>
