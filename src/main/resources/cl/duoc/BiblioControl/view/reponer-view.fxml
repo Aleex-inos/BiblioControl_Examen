@@ -6,28 +6,37 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane prefHeight="150.0" prefWidth="300.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+<AnchorPane prefHeight="245.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.BiblioControl.Controlador.ReponerController">
    <children>
-      <TextField fx:id="txtStock" layoutX="63.0" layoutY="60.0" prefHeight="30.0" prefWidth="175.0">
+      <TextField fx:id="txtStock" layoutX="30.0" layoutY="65.0" prefHeight="30.0" prefWidth="219.0">
          <font>
             <Font size="14.0" />
          </font>
       </TextField>
-      <Label layoutX="80.0" layoutY="14.0" prefHeight="30.0" prefWidth="140.0" text="Ingrese nuevo stock">
+      <Label layoutX="30.0" layoutY="25.0" prefHeight="30.0" prefWidth="140.0" text="Ingrese nuevo stock :">
          <font>
             <Font size="14.0" />
          </font>
       </Label>
-      <Button fx:id="btnCancelar" layoutX="190.0" layoutY="111.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="80.0" text="Cancelar">
+      <Button fx:id="btnCancelar" layoutX="260.0" layoutY="185.0" mnemonicParsing="false" onAction="#onCancelar" prefHeight="30.0" prefWidth="80.0" text="Cancelar">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <Button fx:id="btnConfirmar" layoutX="30.0" layoutY="111.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="80.0" text="Confirmar">
+      <Button fx:id="btnConfirmar" layoutX="60.0" layoutY="185.0" mnemonicParsing="false" onAction="#onConfirmar" prefHeight="30.0" prefWidth="80.0" text="Confirmar">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
+      <Label fx:id="lblStockActual" layoutX="30.0" layoutY="105.0" prefHeight="30.0">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblMensaje" layoutX="16.0" layoutY="145.0" prefHeight="30.0" prefWidth="368.0">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
    </children>
 </AnchorPane>

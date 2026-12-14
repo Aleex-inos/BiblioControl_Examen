@@ -23,15 +23,12 @@ public class MainController {
 
     @FXML private TextField txtBuscar;
     @FXML private Label lblMensaje;
-
     @FXML private ComboBox<String> cmbFiltroTipo;
-
     @FXML private Button btnRegistrar;
     @FXML private Button btnEditar;
     @FXML private Button btnEliminar;
     @FXML private Button btnVentas;
     @FXML private Button btnReponer;
-
     @FXML private TableView<Libro> tablaLibros;
     @FXML private TableColumn<Libro, Integer> colID;
     @FXML private TableColumn<Libro, String> colTitulo;
