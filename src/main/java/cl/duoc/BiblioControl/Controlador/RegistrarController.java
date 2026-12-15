@@ -68,34 +68,35 @@ public class RegistrarController {
             mostrarError("Complete todos los campos.");
             return;
         }
+        if (textoStock.isBlank()) {
+            mostrarError("Complete todos los campos.");
+            return;
+        }
+
+        int stock;
+
+        try {
+            stock = Integer.parseInt(textoStock);
+        } catch (NumberFormatException e) {
+            mostrarError("Ingrese un numero valido.");
+            return;
+        }
+
+        if (stock < 0 || (!modoEdicion && stock == 0)) {
+            mostrarError("Ingrese una cantidad de stock válida.");
+            return;
+        }
         try {
             Libro guardarLibro;
             if (modoEdicion) {
-                guardarLibro = crearLibro(tipo, titulo, autor, libro.getCantidad());
+                guardarLibro = crearLibro(tipo, titulo, autor, stock);
 
                 guardarLibro.setId(libro.getId());
                 repository.actualizar(guardarLibro);
 
             } else {
 
-                if (textoStock.isBlank()) {
-                    mostrarError("Complete todos los campos.");
-                    return;
-                }
 
-                int stock;
-
-                try {
-                    stock = Integer.parseInt(textoStock);
-                } catch (NumberFormatException e) {
-                    mostrarError("Ingrese un numero valido.");
-                    return;
-                }
-
-                if (stock < 1) {
-                    mostrarError("El valor debe ser mayor a 0.");
-                    return;
-                }
                 guardarLibro = crearLibro(tipo, titulo, autor, stock);
                 repository.insertar(guardarLibro);
             }
@@ -142,7 +143,7 @@ public class RegistrarController {
 
         cmbRegistrarTipo.setValue(libro.getTipo());
         cmbRegistrarTipo.setDisable(true);
-        txtRegistrarStock.setDisable(true);
+        txtRegistrarStock.setDisable(false);
 
         if (libro instanceof Novela) {
             Novela novela = (Novela) libro;

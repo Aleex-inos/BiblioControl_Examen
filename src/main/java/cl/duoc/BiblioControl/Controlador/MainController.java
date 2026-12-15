@@ -77,6 +77,26 @@ public class MainController {
         });
 
         colStock.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCantidad()));
+        colStock.setCellFactory(col -> new TableCell<Libro, Integer>() {
+            @Override
+            protected void updateItem(Integer stock, boolean empty) {
+                super.updateItem(stock, empty);
+
+                getStyleClass().removeAll("stock-bajo", "sin-stock");
+
+                if (empty || stock == null) {
+                    setText(null);
+                } else {
+                    setText(String.valueOf(stock));
+
+                    if (stock == 0) {
+                        getStyleClass().add("sin-stock");
+                    } else if (stock <= 5) {
+                        getStyleClass().add("stock-bajo");
+                    }
+                }
+            }
+        });
         tablaLibros.setPlaceholder(new Label("Aun no hay ningun Libro que mostrar."));
         tablaLibros.setFixedCellSize(-1);
         txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> filtrarLibros());
@@ -231,6 +251,8 @@ public class MainController {
             tablaLibros.setItems(listaLibros);
             filtrarLibros();
             mostrarMensaje("CONEXIÓN EXITOSA A LA BASE DE DATOS");
+            lblMensaje.getStyleClass().remove("conexion-inactiva");
+            lblMensaje.getStyleClass().add("conexion-activa");
             return true;
         }catch (PersistenciaException e) {
             if (listaLibros != null){
@@ -239,6 +261,8 @@ public class MainController {
 
             tablaLibros.getItems().clear();
             mostrarError("Problemas al leer la informacion " + e.getMessage());
+            lblMensaje.getStyleClass().remove("conexion-activa");
+            lblMensaje.getStyleClass().add("conexion-inactiva");
             return false;
         }
     }

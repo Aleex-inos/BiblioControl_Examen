@@ -78,3 +78,21 @@
     -fx-font-weight: bold;
     -fx-text-fill: #15803D;
 }
+.stock-bajo {/*Es la alerta cuando queda poco stock*/
+    -fx-text-fill: #D97706;
+    -fx-font-weight: bold;
+}
+
+.sin-stock {
+    -fx-text-fill: #DC2626;/*Color de alerta de stock de libros en cero */
+    -fx-font-weight: bold;
+}
+.conexion-activa {
+    -fx-text-fill: #16A34A;/*conexion exitosa*/
+    -fx-font-weight: bold;
+}
+
+.conexion-inactiva {
+    -fx-text-fill: #DC2626;/*error en la conexion a la BD*/
+    -fx-font-weight: bold;
+}
