@@ -15,6 +15,7 @@ import javafx.stage.Stage;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class VentasController {
 
@@ -53,9 +54,24 @@ public class VentasController {
         colTituloDisponible.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTitulo()));
         colStockDisponible.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCantidad()));
         colPrecioUnitario.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getPrecio()));
-
+        colPrecioUnitario.setCellFactory(col -> new TableCell<Libro, Double>() {
+            @Override
+            protected void updateItem(Double precio, boolean empty) {
+                super.updateItem(precio, empty);
+                setText(empty || precio == null ? null :
+                        "$" + String.format(Locale.GERMANY, "%,.0f", precio));
+            }
+        });
         colTituloCarrito.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTitulo()));
         colCantidadCarrito.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCantidad()));
+        colSubtotalCarrito.setCellFactory(col -> new TableCell<Carrito, Double>() {
+            @Override
+            protected void updateItem(Double precio, boolean empty) {
+                super.updateItem(precio, empty);
+                setText(empty || precio == null ? null :
+                        "$" + String.format(Locale.GERMANY, "%,.0f", precio));
+            }
+        });
         colSubtotalCarrito.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getSubtotal(chkCredencialEstudiante.isSelected())));
 
         txtBuscarLibro.textProperty().addListener((obs, anterior, nuevo) -> filtrarLibros());
@@ -213,7 +229,7 @@ public class VentasController {
 
             total += precioUnitario * item.getCantidad();
         }
-        lblTotalVenta.setText(String.format("$%.0f", total));
+        lblTotalVenta.setText(String.format(Locale.GERMANY, "$%,.0f", total));
     }
 
     private void cargarLibros() {

@@ -63,11 +63,18 @@
     -fx-font-weight: bold;
     -fx-background-radius: 8px;
 }
-.button:hover {
+.button:hover { /*Reduce la luz al pasar el mouse por el botón */
     -fx-opacity: 0.85;
 }
 
-.button:pressed {
+.button:pressed { /* reduce la luz al presionar el botón*/
     -fx-opacity: 0.70;
 }
-
+.table-cell { /* Centra todas las celdas horizontalmente y verticalmente*/
+    -fx-alignment: CENTER;
+}
+.precio-total {
+    -fx-font-size: 24px; /* Muestra el total de las ventas*/
+    -fx-font-weight: bold;
+    -fx-text-fill: #15803D;
+}

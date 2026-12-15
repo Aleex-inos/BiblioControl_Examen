@@ -53,12 +53,12 @@ fx:controller="cl.duoc.BiblioControl.Controlador.MainController">
             <children>
                 <TableView fx:id="tablaLibros" layoutX="25.0" layoutY="15.0" prefHeight="401.0" prefWidth="1000.0">
                     <columns>
-                        <TableColumn fx:id="colID" prefWidth="54.0" text="ID" />
+                        <TableColumn fx:id="colID" prefWidth="54.0" text="ID"  />
                         <TableColumn fx:id="colTitulo" prefWidth="171.0" text="Titulo" />
                         <TableColumn fx:id="colAutor" prefWidth="157.0" text="Autor" />
                         <TableColumn fx:id="colTipo" prefWidth="140.0" text="Tipo" />
                         <TableColumn fx:id="colDetalle" prefWidth="227.0" text="Detalle" />
-                        <TableColumn fx:id="colPrecio" prefWidth="129.0" text="Precio" />
+                        <TableColumn fx:id="colPrecio" prefWidth="129.0" text="Precio"  />
                         <TableColumn fx:id="colStock" prefWidth="121.0" text="Stock" />
                     </columns>
                 </TableView>

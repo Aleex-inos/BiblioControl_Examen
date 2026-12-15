@@ -1,5 +1,7 @@
 package cl.duoc.BiblioControl.Modelo;
 
+import javafx.beans.property.SimpleObjectProperty;
+
 public class Novela extends Libro implements Calculable{
 
     public static final String TIPO = "Novela";
@@ -65,7 +67,7 @@ public class Novela extends Libro implements Calculable{
             ilustraciones = "Tiene Ilustraciones : No";
         }
 
-        return getGenero() + "|" + bolsillo + "|" + ilustraciones;
+        return "Género: " + getGenero() + "|" + bolsillo + "|" + ilustraciones;
     }
 
     @Override

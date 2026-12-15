@@ -19,6 +19,8 @@ import cl.duoc.BiblioControl.App;
 
 
 import java.io.IOException;
+import java.util.Locale;
+
 import javafx.stage.Stage;
 
 
@@ -63,11 +65,20 @@ public class MainController {
         colTitulo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTitulo()));
         colAutor.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAutor()));
         colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
-        colDetalle.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDetalle()));
+        colDetalle.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDetalle().replace("|", "\n")));
         colPrecio.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getPrecio()));
+        colPrecio.setCellFactory(col -> new TableCell<Libro, Double>() {
+            @Override
+            protected void updateItem(Double aDouble, boolean b) {
+                super.updateItem(aDouble, b);
+                setText(b || aDouble == null ? null :
+                        "$" + String.format(Locale.GERMANY, "%,.0f", aDouble));
+            }
+        });
+
         colStock.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCantidad()));
         tablaLibros.setPlaceholder(new Label("Aun no hay ningun Libro que mostrar."));
-
+        tablaLibros.setFixedCellSize(-1);
         txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> filtrarLibros());
         cmbFiltroTipo.valueProperty().addListener((obs, anterior, nuevo) -> filtrarLibros());
 

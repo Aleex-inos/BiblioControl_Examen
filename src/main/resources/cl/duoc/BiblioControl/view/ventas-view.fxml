@@ -10,15 +10,11 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="640.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.BiblioControl.Controlador.VentasController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="640.0" prefWidth="1050.0" stylesheets="@../../../../estilos.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.BiblioControl.Controlador.VentasController">
    <left>
       <AnchorPane prefHeight="520.0" prefWidth="525.0" BorderPane.alignment="CENTER">
          <children>
-            <Label layoutX="14.0" layoutY="14.0" text="Libros disponibles">
-               <font>
-                  <Font size="24.0" />
-               </font>
-            </Label>
+            <Label layoutX="14.0" layoutY="14.0" styleClass="titulo-principal" text="Libros disponibles" />
             <TextField fx:id="txtBuscarLibro" layoutX="14.0" layoutY="66.0" prefHeight="25.0" prefWidth="490.0" promptText="Buscar por ID, Titulo o Autor" />
             <TableView fx:id="tablaLibrosDisponibles" layoutX="15.0" layoutY="109.0" prefHeight="354.0" prefWidth="490.0">
               <columns>
@@ -37,11 +33,7 @@
    <right>
       <AnchorPane prefHeight="520.0" prefWidth="525.0" BorderPane.alignment="CENTER">
          <children>
-            <Label layoutX="14.0" layoutY="14.0" text="Carrito">
-               <font>
-                  <Font size="24.0" />
-               </font>
-            </Label>
+            <Label layoutX="14.0" layoutY="14.0" styleClass="titulo-principal" text=" Carrito" />
             <TableView fx:id="tablaCarrito" layoutX="15.0" layoutY="67.0" prefHeight="396.0" prefWidth="490.0">
               <columns>
                 <TableColumn fx:id="colTituloCarrito" prefWidth="252.0" text="Titulo" />
@@ -72,10 +64,7 @@
                   <Font size="14.0" />
                </font>
             </Label>
-            <Label fx:id="lblTotalVenta" layoutX="13.0" layoutY="77.0" prefHeight="30.0" prefWidth="205.0">
-               <font>
-                  <Font size="14.0" />
-               </font>
+            <Label fx:id="lblTotalVenta" layoutX="13.0" layoutY="77.0" prefHeight="30.0" prefWidth="205.0" styleClass="precio-total">
             </Label>
             <CheckBox fx:id="chkCredencialEstudiante" layoutX="14.0" layoutY="14.0" mnemonicParsing="false" text="Cuenta con credencial de estudiante" />
             <Label fx:id="lblMensaje" layoutX="266.0" layoutY="8.0" prefHeight="30.0" prefWidth="762.0">
