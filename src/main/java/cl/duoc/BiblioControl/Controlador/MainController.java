@@ -101,7 +101,8 @@ public class MainController {
             Stage stage= new Stage();
             stage.setTitle("Registrar Libro");
             stage.setScene(scene);
-            stage.show();
+            stage.showAndWait();
+            cargarTabla();
         } catch (IOException e) {
             mostrarError("No fue posible abrir la ventana de registro " + e.getMessage());
         }
@@ -126,7 +127,8 @@ public class MainController {
             Stage stage = new Stage();
             stage.setTitle("Editar libro");
             stage.setScene(scene);
-            stage.show();
+            stage.showAndWait();
+            cargarTabla();
         } catch (IOException e) {
             mostrarError("No se logro abrir la ventana. " + e.getMessage());
         }
@@ -142,7 +144,8 @@ public class MainController {
             Stage stage = new Stage();
             stage.setTitle("Ventas");
             stage.setScene(scene);
-            stage.show();
+            stage.showAndWait();
+            cargarTabla();
         } catch (IOException e) {
             mostrarError("No se logro abrir la ventana." + e.getMessage());
         }
@@ -169,7 +172,8 @@ public class MainController {
             Stage stage = new Stage();
             stage.setTitle("Reposicion");
             stage.setScene(scene);
-            stage.show();
+            stage.showAndWait();
+            cargarTabla();
         } catch (IOException e) {
             mostrarError("No se logro abrir la ventana " + e.getMessage());
         }
