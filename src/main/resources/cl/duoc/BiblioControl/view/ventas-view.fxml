@@ -27,7 +27,7 @@
                   <TableColumn fx:id="colPrecioUnitario" prefWidth="146.0" text="Precio Unitario" />
               </columns>
             </TableView>
-            <Button fx:id="btnAgregarCarrito" layoutX="378.0" layoutY="476.0" mnemonicParsing="false" text="Agregar al carrito">
+            <Button fx:id="btnAgregarCarrito" layoutX="378.0" layoutY="476.0" mnemonicParsing="false" onAction="#onAgregarCarrito" text="Agregar al carrito">
                <font>
                   <Font size="14.0" />
                </font></Button>
@@ -49,11 +49,11 @@
                   <TableColumn fx:id="colSubtotalCarrito" prefWidth="121.0" text="Subtotal" />
               </columns>
             </TableView>
-            <Button fx:id="btnAumentarCantidad" layoutX="15.0" layoutY="476.0" mnemonicParsing="false" text="Aumentar">
+            <Button fx:id="btnAumentarCantidad" layoutX="15.0" layoutY="476.0" mnemonicParsing="false" onAction="#onAumentarCantidad" text="Aumentar">
                <font>
                   <Font size="14.0" />
                </font></Button>
-            <Button fx:id="btnDisminuirCantidad" layoutX="105.0" layoutY="476.0" mnemonicParsing="false" text="Disminuir">
+            <Button fx:id="btnDisminuirCantidad" layoutX="105.0" layoutY="476.0" mnemonicParsing="false" onAction="#onDisminuirCantidad" text="Disminuir">
                <font>
                   <Font size="14.0" />
                </font></Button>
@@ -63,7 +63,7 @@
    <bottom>
       <AnchorPane prefHeight="120.0" prefWidth="1050.0" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="btnCancelarVenta" layoutX="807.0" layoutY="67.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="90.0" text="Cancelar">
+            <Button fx:id="btnCancelarVenta" layoutX="807.0" layoutY="67.0" mnemonicParsing="false" onAction="#onCancelar" prefHeight="30.0" prefWidth="90.0" text="Cancelar">
                <font>
                   <Font size="14.0" />
                </font></Button>
@@ -83,7 +83,7 @@
                   <Font size="14.0" />
                </font>
             </Label>
-            <Button fx:id="btnConfirmarVenta" layoutX="910.0" layoutY="67.0" mnemonicParsing="false" prefHeight="30.0" text="Confirmar venta">
+            <Button fx:id="btnConfirmarVenta" layoutX="910.0" layoutY="67.0" mnemonicParsing="false" onAction="#onConfirmarVenta" prefHeight="30.0" text="Confirmar venta">
                <font>
                   <Font size="14.0" />
                </font></Button>

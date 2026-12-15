@@ -160,6 +160,14 @@ public class MainController {
             mostrarError("Seleccione un libro para reponer.");
             return;
         }
+        if (seleccionado instanceof Comic) {
+            Comic comic = (Comic) seleccionado;
+
+            if(comic.isEstaDescatalogado()) {
+                mostrarError("No se puede reponer un comic descatalogado.");
+                return;
+            }
+        }
 
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("view/reponer-view.fxml"));

@@ -31,8 +31,14 @@ public class Carrito {
         return libro.getTitulo();
     }
 
-    public Double getSubtotal() {
-        return libro.getPrecio() * cantidad;
+    public Double getSubtotal(boolean tieneCredencial) {
+
+        double precio = libro.getPrecio();
+
+        if(tieneCredencial && libro instanceof LibroAcademico) {
+            precio = precio * 0.90;
+        }
+        return precio * cantidad;
     }
 
 }
