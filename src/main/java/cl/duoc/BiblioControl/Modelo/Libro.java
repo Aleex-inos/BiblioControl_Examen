@@ -31,6 +31,8 @@ public abstract class Libro  {
     public void setTitulo(String titulo) {
         if (titulo == null || titulo.isBlank()) {
             throw new IllegalArgumentException("El libro debe tener un titulo.");
+        } else if (titulo.trim().length() > 100) {
+            throw new IllegalArgumentException("El titulo no puede superar los 100 caracteres.");
         }
         this.titulo = titulo.trim();
     }
@@ -42,6 +44,8 @@ public abstract class Libro  {
     public void setAutor(String autor) {
         if (autor == null || autor.isBlank()) {
             throw new IllegalArgumentException("El libro debe tener un autor.");
+        } else if (autor.trim().length() > 50) {
+            throw new IllegalArgumentException("El nombre del autor no puede superar los 50 caracteres.");
         }
         this.autor = autor.trim();
     }

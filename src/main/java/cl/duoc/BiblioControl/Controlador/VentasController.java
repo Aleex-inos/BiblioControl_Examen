@@ -221,13 +221,7 @@ public class VentasController {
         double total = 0;
 
         for (Carrito item : listaCarrito) {
-            double precioUnitario = item.getLibro().getPrecio();
-
-            if (chkCredencialEstudiante.isSelected() && item.getLibro() instanceof LibroAcademico) {
-                precioUnitario = precioUnitario * 0.90;
-            }
-
-            total += precioUnitario * item.getCantidad();
+            total += item.getSubtotal(chkCredencialEstudiante.isSelected());
         }
         lblTotalVenta.setText(String.format(Locale.GERMANY, "$%,.0f", total));
     }

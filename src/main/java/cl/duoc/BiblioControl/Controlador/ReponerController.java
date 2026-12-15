@@ -40,7 +40,7 @@ public class ReponerController {
         }
 
         if (nuevoStock < 1) {
-            mostrarError("El stock debe ser mayor a 1.");
+            mostrarError("El stock debe ser mayor a 0.");
             return;
         } else if (nuevoStock < libro.getCantidad()){
             mostrarError("El stock no puede ser inferior al actual.");

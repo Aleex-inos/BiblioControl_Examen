@@ -25,8 +25,10 @@ public class Novela extends Libro implements Calculable{
     public void setGenero(String genero) {
         if(genero == null || genero.isBlank()) {
             throw new IllegalArgumentException("El genero no puede estar vacio.");
+        } else if (genero.trim().length() >30) {
+            throw new IllegalArgumentException("El genero no puede superar los 30 caracteres.");
         }
-        this.genero = genero;
+        this.genero = genero.trim();
     }
 
     public boolean isEdicionBolsillo() {
@@ -79,7 +81,7 @@ public class Novela extends Libro implements Calculable{
     public double calculoFinalPrecio() {
         double precioFinal = COSTO_BASE;
         if(edicionBolsillo && tieneIlustraciones) {
-            precioFinal = COSTO_BASE * 0.90 * 1.20;
+            precioFinal = COSTO_BASE * 1.10;
         }else if(tieneIlustraciones) {
             precioFinal = COSTO_BASE * 1.20;
         }else if (edicionBolsillo) {
