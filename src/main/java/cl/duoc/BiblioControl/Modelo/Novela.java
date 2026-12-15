@@ -32,9 +32,6 @@ public class Novela extends Libro implements Calculable{
     }
 
     public void setEdicionBolsillo(boolean edicionBolsillo) {
-        if(tieneIlustraciones && edicionBolsillo){
-            throw new IllegalArgumentException("Una novela de bolsillo no puede tener ilustraciones.");
-        }
         this.edicionBolsillo = edicionBolsillo;
     }
 
@@ -43,9 +40,6 @@ public class Novela extends Libro implements Calculable{
     }
 
     public void setTieneIlustraciones(boolean tieneIlustraciones) {
-        if(edicionBolsillo && tieneIlustraciones ){
-            throw new IllegalArgumentException("Una novela con ilustraciones no puede ser de bolsillo.");
-        }
         this.tieneIlustraciones = tieneIlustraciones;
     }
 

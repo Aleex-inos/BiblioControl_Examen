@@ -10,8 +10,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.text.Font?>
 
-
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="640.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="640.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.BiblioControl.Controlador.VentasController">
    <left>
       <AnchorPane prefHeight="520.0" prefWidth="525.0" BorderPane.alignment="CENTER">
          <children>
@@ -28,7 +27,10 @@
                   <TableColumn fx:id="colPrecioUnitario" prefWidth="146.0" text="Precio Unitario" />
               </columns>
             </TableView>
-            <Button fx:id="btnAgregarCarrito" layoutX="395.0" layoutY="475.0" mnemonicParsing="false" text="Agregar al carrito" />
+            <Button fx:id="btnAgregarCarrito" layoutX="378.0" layoutY="476.0" mnemonicParsing="false" onAction="#onAgregarCarrito" text="Agregar al carrito">
+               <font>
+                  <Font size="14.0" />
+               </font></Button>
          </children>
       </AnchorPane>
    </left>
@@ -47,27 +49,44 @@
                   <TableColumn fx:id="colSubtotalCarrito" prefWidth="121.0" text="Subtotal" />
               </columns>
             </TableView>
-            <Button fx:id="btnAumentarCantidad" layoutX="16.0" layoutY="475.0" mnemonicParsing="false" text="Aumentar" />
-            <Button fx:id="btnDisminuirCantidad" layoutX="104.0" layoutY="475.0" mnemonicParsing="false" text="Disminuir" />
+            <Button fx:id="btnAumentarCantidad" layoutX="15.0" layoutY="476.0" mnemonicParsing="false" onAction="#onAumentarCantidad" text="Aumentar">
+               <font>
+                  <Font size="14.0" />
+               </font></Button>
+            <Button fx:id="btnDisminuirCantidad" layoutX="105.0" layoutY="476.0" mnemonicParsing="false" onAction="#onDisminuirCantidad" text="Disminuir">
+               <font>
+                  <Font size="14.0" />
+               </font></Button>
          </children>
       </AnchorPane>
    </right>
    <bottom>
       <AnchorPane prefHeight="120.0" prefWidth="1050.0" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="btnConfirmarVenta" layoutX="929.0" layoutY="67.0" mnemonicParsing="false" prefHeight="30.0" text="Confirmar venta" />
-            <Button fx:id="btnCancelarVenta" layoutX="820.0" layoutY="67.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="90.0" text="Cancelar" />
-            <Label layoutX="13.0" layoutY="47.0" prefHeight="27.0" prefWidth="73.0" text="Total:">
+            <Button fx:id="btnCancelarVenta" layoutX="807.0" layoutY="67.0" mnemonicParsing="false" onAction="#onCancelar" prefHeight="30.0" prefWidth="90.0" text="Cancelar">
+               <font>
+                  <Font size="14.0" />
+               </font></Button>
+            <Label layoutX="13.0" layoutY="47.0" prefHeight="30.0" prefWidth="73.0" text="Total:">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <Label fx:id="lblTotalVenta" layoutX="14.0" layoutY="74.0" prefHeight="27.0" prefWidth="205.0">
+            <Label fx:id="lblTotalVenta" layoutX="13.0" layoutY="77.0" prefHeight="30.0" prefWidth="205.0">
                <font>
-                  <Font size="18.0" />
+                  <Font size="14.0" />
                </font>
             </Label>
             <CheckBox fx:id="chkCredencialEstudiante" layoutX="14.0" layoutY="14.0" mnemonicParsing="false" text="Cuenta con credencial de estudiante" />
+            <Label fx:id="lblMensaje" layoutX="266.0" layoutY="8.0" prefHeight="30.0" prefWidth="762.0">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Button fx:id="btnConfirmarVenta" layoutX="910.0" layoutY="67.0" mnemonicParsing="false" onAction="#onConfirmarVenta" prefHeight="30.0" text="Confirmar venta">
+               <font>
+                  <Font size="14.0" />
+               </font></Button>
          </children>
       </AnchorPane>
    </bottom>
