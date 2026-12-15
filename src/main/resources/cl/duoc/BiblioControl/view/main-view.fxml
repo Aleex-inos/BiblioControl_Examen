@@ -12,16 +12,20 @@
 <?import javafx.scene.text.Font?>
 
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="640.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane maxHeight="-Infinity"
+            maxWidth="-Infinity"
+            minHeight="-Infinity"
+            minWidth="-Infinity"
+            prefHeight="640.0"
+            prefWidth="1050.0"
+            stylesheets="@../../../../estilos.css"
+            xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
 fx:controller="cl.duoc.BiblioControl.Controlador.MainController">
     <top>
         <AnchorPane prefHeight="128.0" prefWidth="1050.0" BorderPane.alignment="CENTER">
             <children>
-                <Label layoutX="25.0" layoutY="14.0" text="BiblioControl">
-                    <font>
-                        <Font size="24.0" />
-                    </font>
-                </Label>
+                <Label layoutX="25.0" layoutY="14.0" text="BiblioControl" styleClass="titulo-principal" />
                 <Label layoutX="25.0" layoutY="62.0" text="Inventario" />
                 <TextField fx:id="txtBuscar" layoutX="25.0" layoutY="94.0" prefHeight="25.0" prefWidth="790.0" promptText="Buscar por ID, Titulo o Autor" />
                 <ComboBox fx:id="cmbFiltroTipo" layoutX="840.0" layoutY="94.0" prefHeight="25.0" prefWidth="185.0" promptText="Tipo de libro" />

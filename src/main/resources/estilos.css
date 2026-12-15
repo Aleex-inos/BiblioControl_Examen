@@ -1,0 +1,73 @@
+.root {
+    -fx-background-color: #F4F6F9;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+}
+.button {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+#btnRegistrar {
+    -fx-background-color: #2563EB;
+}
+
+#btnEditar {
+    -fx-background-color: #F59E0B;
+}
+
+#btnEliminar {
+    -fx-background-color: #DC2626;
+}
+
+#btnVentas {
+    -fx-background-color: #7C3AED;
+}
+
+#btnReponer {
+    -fx-background-color: #16A34A;
+}
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #D1D9E6;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+.table-view .column-header .label{
+    -fx-background-color: #14283F;
+}
+.table-view .column-header .label{
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.text-field, .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #2563EB;
+}
+.titulo-principal {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #14283F;
+}
+.mensaje-exito {
+    -fx-background-color: #DCFCE7;
+    -fx-text-fill: #15803D;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+}
+.button:hover {
+    -fx-opacity: 0.85;
+}
+
+.button:pressed {
+    -fx-opacity: 0.70;
+}
+
