@@ -3,6 +3,7 @@ package cl.duoc.BiblioControl.Controlador;
 import cl.duoc.BiblioControl.Dao.PersistenciaException;
 import cl.duoc.BiblioControl.Modelo.Carrito;
 import cl.duoc.BiblioControl.Modelo.Libro;
+import cl.duoc.BiblioControl.Repository.LibroRepository;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.ObservableList;
@@ -11,6 +12,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
 public class VentasController {
+
+    private final LibroRepository repository = new LibroRepository();
 
     @FXML private TextField txtBuscarLibro;
     @FXML private TableView<Libro> tablaLibrosDisponibles;

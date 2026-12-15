@@ -2,6 +2,7 @@ package cl.duoc.BiblioControl.Controlador;
 
 import cl.duoc.BiblioControl.Dao.PersistenciaException;
 import cl.duoc.BiblioControl.Modelo.Libro;
+import cl.duoc.BiblioControl.Repository.LibroRepository;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -9,6 +10,8 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 public class ReponerController {
+
+    private final LibroRepository repository = new LibroRepository();
 
     @FXML private TextField txtStock;
     @FXML private Label lblStockActual;

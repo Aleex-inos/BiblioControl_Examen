@@ -13,7 +13,6 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import cl.duoc.BiblioControl.App;
@@ -119,12 +118,15 @@ public class MainController {
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("view/registrar-view.fxml"));
 
-            Parent root = loader.load();
+            Scene scene = new Scene (loader.load());
 
-            Stage escenario = new Stage();
-            escenario.setTitle("Editar libro");
-            escenario.setScene(new Scene(root));
-            escenario.show();
+            RegistrarController controller = loader.getController();
+            controller.cargarLibro(seleccionado);
+
+            Stage stage = new Stage();
+            stage.setTitle("Editar libro");
+            stage.setScene(scene);
+            stage.show();
         } catch (IOException e) {
             mostrarError("No se logro abrir la ventana. " + e.getMessage());
         }
@@ -135,12 +137,12 @@ public class MainController {
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("view/ventas-view.fxml"));
 
-            Parent root = loader.load();
+            Scene scene = new Scene (loader.load());
 
-            Stage escenario = new Stage();
-            escenario.setTitle("Ventas");
-            escenario.setScene(new Scene(root));
-            escenario.show();
+            Stage stage = new Stage();
+            stage.setTitle("Ventas");
+            stage.setScene(scene);
+            stage.show();
         } catch (IOException e) {
             mostrarError("No se logro abrir la ventana." + e.getMessage());
         }
@@ -159,12 +161,15 @@ public class MainController {
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("view/reponer-view.fxml"));
 
-            Parent root = loader.load();
+            Scene scene = new Scene(loader.load());
 
-            Stage escenario = new Stage();
-            escenario.setTitle("Reposicion");
-            escenario.setScene(new Scene(root));
-            escenario.show();
+            ReponerController controller = loader.getController();
+            controller.cargarLibro(seleccionado);
+
+            Stage stage = new Stage();
+            stage.setTitle("Reposicion");
+            stage.setScene(scene);
+            stage.show();
         } catch (IOException e) {
             mostrarError("No se logro abrir la ventana " + e.getMessage());
         }
@@ -201,6 +206,7 @@ public class MainController {
         try{
             listaLibros = FXCollections.observableArrayList(repository.obtenerTodos());
             tablaLibros.setItems(listaLibros);
+            filtrarLibros();
             mostrarMensaje("CONEXIÓN EXITOSA A LA BASE DE DATOS");
             return true;
         }catch (PersistenciaException e) {
