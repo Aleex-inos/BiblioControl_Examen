@@ -144,7 +144,12 @@ public class LibroDAOMySQL implements LibroDAO{
              PreparedStatement ps = cn.prepareStatement(sql)){
             cargarParametros(ps, libro);
             ps.setInt(11 , libro.getId());
-            ps.executeUpdate();
+
+            int filas = ps.executeUpdate();
+
+            if (filas == 0) {
+                throw new PersistenciaException("No se encontro el libro que desea actualizar.");
+            }
         }catch (SQLException e){
             throw new PersistenciaException("No fue posible actualizar el libro: "
                     + e.getMessage(), e);
@@ -160,7 +165,12 @@ public class LibroDAOMySQL implements LibroDAO{
         try (Connection cn = ConexionBD.getConnection();
              PreparedStatement ps = cn.prepareStatement(sql)){
             ps.setInt(1, id);
-            ps.executeUpdate();
+
+            int filas = ps.executeUpdate();
+
+            if (filas == 0) {
+                throw new PersistenciaException("No se encontro el libro que desea eliminar.");
+            }
         }catch (SQLException e){
             throw  new PersistenciaException("No fue posible eliminar el libro: "
                     + e.getMessage(), e);
