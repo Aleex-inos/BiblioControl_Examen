@@ -28,6 +28,7 @@ public class RegistrarController {
     @FXML private TextField txtRegistrarGenero;
     @FXML private TextField txtRegistrarAreaConocimiento;
     @FXML private Label lblMensaje;
+    @FXML private Label lblTitulo;
     @FXML private Button btnConfirmar;
     @FXML private Button btnCancelar;
     @FXML private AnchorPane panelNovela;
@@ -86,6 +87,11 @@ public class RegistrarController {
             mostrarError("Ingrese una cantidad de stock válida.");
             return;
         }
+        if (modoEdicion && stock > libro.getCantidad()){
+            mostrarError("No puede ingresar un stock mayor al actual");
+            return;
+        }
+
         try {
             Libro guardarLibro;
             if (modoEdicion) {
@@ -136,6 +142,8 @@ public class RegistrarController {
     public void cargarLibro(Libro libro) {
         this.libro = libro;
         modoEdicion = true;
+
+        lblTitulo.setText("Editar libro");
 
         txtRegistrarTitulo.setText(libro.getTitulo());
         txtRegistrarAutor.setText(libro.getAutor());
@@ -192,9 +200,20 @@ public class RegistrarController {
 
     private void mostrarMensaje(String mensaje) {
         lblMensaje.setText(mensaje);
+        lblMensaje.getStyleClass().remove("conexion-inactiva");
+
+        if (! lblMensaje.getStyleClass().contains("conexion-activa")) {
+            lblMensaje.getStyleClass().add("conexion-activa");
+        }
     }
 
     private void mostrarError(String mensaje) {
-        mostrarMensaje("Error : " + mensaje);
+        lblMensaje.setText(mensaje);
+        lblMensaje.getStyleClass().remove("conexion-activa");
+
+        if (! lblMensaje.getStyleClass().contains("conexion-inactiva")) {
+            lblMensaje.getStyleClass().add("conexion-inactiva");
+        }
     }
+
 }

@@ -251,8 +251,6 @@ public class MainController {
             tablaLibros.setItems(listaLibros);
             filtrarLibros();
             mostrarMensaje("CONEXIÓN EXITOSA A LA BASE DE DATOS");
-            lblMensaje.getStyleClass().remove("conexion-inactiva");
-            lblMensaje.getStyleClass().add("conexion-activa");
             return true;
         }catch (PersistenciaException e) {
             if (listaLibros != null){
@@ -261,18 +259,26 @@ public class MainController {
 
             tablaLibros.getItems().clear();
             mostrarError("Problemas al leer la informacion " + e.getMessage());
-            lblMensaje.getStyleClass().remove("conexion-activa");
-            lblMensaje.getStyleClass().add("conexion-inactiva");
             return false;
         }
     }
 
     private void mostrarMensaje(String mensaje) {
         lblMensaje.setText(mensaje);
+        lblMensaje.getStyleClass().remove("conexion-inactiva");
+
+        if (! lblMensaje.getStyleClass().contains("conexion-activa")) {
+            lblMensaje.getStyleClass().add("conexion-activa");
+        }
     }
 
     private void mostrarError(String mensaje) {
-        mostrarMensaje("Error : " + mensaje);
+        lblMensaje.setText(mensaje);
+        lblMensaje.getStyleClass().remove("conexion-activa");
+
+        if (! lblMensaje.getStyleClass().contains("conexion-inactiva")) {
+            lblMensaje.getStyleClass().add("conexion-inactiva");
+        }
     }
 
 }

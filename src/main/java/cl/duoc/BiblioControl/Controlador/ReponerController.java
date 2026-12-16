@@ -78,10 +78,21 @@ public class ReponerController {
 
     private void mostrarMensaje(String mensaje) {
         lblMensaje.setText(mensaje);
+        lblMensaje.getStyleClass().remove("conexion-inactiva");
+
+        if (! lblMensaje.getStyleClass().contains("conexion-activa")) {
+            lblMensaje.getStyleClass().add("conexion-activa");
+        }
     }
 
     private void mostrarError(String mensaje) {
-        mostrarMensaje("Error : " + mensaje);
+        lblMensaje.setText(mensaje);
+        lblMensaje.getStyleClass().remove("conexion-activa");
+
+        if (! lblMensaje.getStyleClass().contains("conexion-inactiva")) {
+            lblMensaje.getStyleClass().add("conexion-inactiva");
+        }
     }
+
 
 }
